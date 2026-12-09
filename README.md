@@ -1,7 +1,9 @@
 # FDA Pharmaceutical Approval Intelligence
 
 **End-to-End Data Engineering & Regulatory Analytics**
+
 **Author:** Ayse Cigdem Sehitoglu
+
 **Data retrieval date:** December 9, 2026
 
 ---
@@ -145,9 +147,31 @@ The dashboard provides:
 
 Plotly is used for interactive visualizations.
 
-### Dashboard preview
+### Dashboard Preview
 
-Run the application locally using:
+The following screenshots showcase the interactive dashboard and its key analytical features.
+
+#### 1. Dashboard Overview
+
+![Dashboard Overview](reports/dashboard_preview/dashboard_overview.png)
+
+#### 2. Analytical Visualizations
+
+![Application Type Analysis](reports/dashboard_preview/dashboard_analytics_1.png)
+
+![Pharmaceutical Sponsor Analysis](reports/dashboard_preview/dashboard_analytics_2.png)
+
+#### 3. Product Explorer
+
+![Product Explorer](reports/dashboard_preview/dashboard_product_explorer.png)
+
+#### 4. Data Quality and Limitations
+
+![Data Quality and Limitations](reports/dashboard_preview/dashboard_data_quality_and_limitations.png)
+
+### Running the Dashboard Locally
+
+Run the application using:
 
 ```bash
 py -m streamlit run dashboard/app.py
@@ -207,10 +231,16 @@ FDA-Pharmaceutical-Approval-Intelligence/
 │   └── pharmaceutical_intelligence.db
 │
 ├── notebooks/
-│   └── 01_data_quality_assessment.ipynb
+│   └── 01_fda_orange_book_data_quality_assessment_12.09.2026.ipynb
 │
 ├── reports/
 │   ├── analytical_summary.md
+│   ├── dashboard_preview/
+│   │   ├── dashboard_overview.png
+│   │   ├── dashboard_analytics_1.png
+│   │   ├── dashboard_analytics_2.png
+│   │   ├── dashboard_product_explorer.png
+│   │   └── dashboard_data_quality_and_limitations.png
 │   ├── figures/
 │   └── sql_results/
 │
@@ -273,7 +303,9 @@ py -m streamlit run dashboard/app.py
 py -m notebook
 ```
 
-Open `notebooks/01_data_quality_assessment.ipynb`.
+Open:
+
+`notebooks/01_fda_orange_book_data_quality_assessment_12.09.2026.ipynb`
 
 The repository includes a prepared SQLite database for dashboard use. Reproducing the complete workflow may require obtaining the original FDA source files separately.
 
@@ -315,6 +347,5 @@ Further improvements may include automated data refresh, expanded regulatory val
 **Technical Focus:** Backend Development | Data Engineering | Regulatory Analytics
 
 A pharmacy-trained professional with completed education in Web Design & Development, combining pharmaceutical domain knowledge with technical skills in software development and data analytics. Currently expanding expertise in backend development and data-driven solutions, with a focus on pharmaceutical and regulatory intelligence.
-
 
 **Project:** FDA Pharmaceutical Approval Intelligence
