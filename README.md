@@ -125,9 +125,11 @@ Query results are exported as CSV files under `reports/sql_results/`.
 
 ## 7. Interactive Dashboard
 
-The Streamlit application is available at:
+The interactive dashboard is deployed and publicly accessible:
 
-`dashboard/app.py`
+**Live Dashboard:** https://fda-pharmaceutical-intelligence.streamlit.app/
+
+**Application source code:** `dashboard/app.py`
 
 The dashboard provides:
 
