@@ -1,22 +1,37 @@
-# Raw source data
+﻿# Raw source data
 data/raw/
 data/staging/
+data/processed/drugs_at_fda/ApplicationDocs.txt
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+env/
 
 # Jupyter
 .ipynb_checkpoints/
 
+# Streamlit secrets and environment variables
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+
+# Temporary and log files
+*.tmp
+*.log
+*.bak
+
 # Operating system
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Temporary files
-*.tmp
-*.log
+# IDE
+.vscode/
+.idea/
 
-data/processed/drugs_at_fda/ApplicationDocs.txt
+# Local dashboard backup
+dashboard/app_backup.py
