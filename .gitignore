@@ -18,3 +18,5 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.log
+
+data/processed/drugs_at_fda/ApplicationDocs.txt
