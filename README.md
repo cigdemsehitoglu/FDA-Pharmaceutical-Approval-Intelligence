@@ -372,3 +372,16 @@ Further improvements may include automated data refresh, expanded regulatory val
 A pharmacy-trained professional with completed education in Web Design & Development, combining pharmaceutical domain knowledge with technical skills in software development and data analytics. Currently expanding expertise in backend development and data-driven solutions, with a focus on pharmaceutical and regulatory intelligence.
 
 **Project:** FDA Pharmaceutical Approval Intelligence
+
+## ETL Quality and Lineage Report
+
+Each successful ETL integration writes a machine-readable JSON report to
+reports/quality/latest_etl_quality.json. It records source row counts,
+application and Orange Book match counts, complete/incomplete product keys,
+application-type and match-status distributions, validation checks, and
+SHA-256 checksums for the three integrated FDA source files.
+
+The report is written atomically so a failed serialization cannot replace
+the previous successful report. Its PASS or REVIEW status summarizes the
+explicit row-count, key-uniqueness, match-status, and reconciliation checks;
+it is not a regulatory approval or clinical equivalence assessment.

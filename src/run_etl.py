@@ -9,6 +9,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.integration import integrate_product_records
+from src.quality_report import build_etl_quality_report, write_etl_quality_report
 
 STAGING = PROJECT_ROOT / "data" / "staging"
 PROCESSED = PROJECT_ROOT / "data" / "processed"
@@ -105,6 +106,26 @@ def main():
     )
     print(f"Orange Book matches: {metrics['orange_book_matched_products']:,}")
     print(f"Orange Book unmatched: {metrics['orange_book_unmatched_products']:,}")
+
+    quality_report = build_etl_quality_report(
+        products=products,
+        applications=applications,
+        orange_book_products=orange_book_products,
+        application_master=application_master,
+        product_master=final,
+        integration_metrics=metrics,
+        source_files={
+            "drugs_at_fda_products": fda / "Products.csv",
+            "drugs_at_fda_applications": fda / "Applications.csv",
+            "orange_book_products": orange / "products.csv",
+        },
+    )
+    report_path = write_etl_quality_report(
+        quality_report,
+        PROJECT_ROOT / "reports" / "quality" / "latest_etl_quality.json",
+    )
+    print(f"ETL quality report: {report_path}")
+    print(f"Overall quality status: {quality_report['overall_status']}")
 
 
 if __name__ == "__main__":
