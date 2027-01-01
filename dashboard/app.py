@@ -11,8 +11,11 @@ import streamlit as st
 # --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+for import_path in (PROJECT_ROOT, Path(__file__).resolve().parent):
+    if str(import_path) not in sys.path:
+        sys.path.insert(0, str(import_path))
 
+from src.approval_dates import parse_approval_dates
 from utils.data import load_data, get_database_info
 
 st.set_page_config(
@@ -142,15 +145,12 @@ def get_data():
                 .str.strip()
             )
 
-    # Parse available approval dates.
-    # Text such as "Approved Prior to 1982" remains unparsed.
-    data["Approval_Parsed"] = pd.to_datetime(
-        data["Approval_Date"],
-        format="mixed",
-        errors="coerce"
-    )
-
-    data["Approval_Year"] = data["Approval_Parsed"].dt.year
+    # Keep exact dates, historical pre-1982 labels, missing values, and
+    # malformed values distinguishable for trend analysis and quality review.
+    approval_dates = parse_approval_dates(data["Approval_Date"])
+    data["Approval_Parsed"] = approval_dates["parsed_date"]
+    data["Approval_Year"] = approval_dates["approval_year"]
+    data["Approval_Date_Status"] = approval_dates["status"]
 
     return data
 
@@ -173,6 +173,7 @@ required_columns = [
     "Approval_Date",
     "Approval_Parsed",
     "Approval_Year",
+    "Approval_Date_Status",
     "OrangeBook_match",
     "RLD",
     "RS",
@@ -548,10 +549,19 @@ with right:
         width="stretch"
     )
 
+pre_1982_records = (
+    filtered["Approval_Date_Status"] == "PRE_1982_LABEL"
+).sum()
+invalid_approval_dates = (
+    filtered["Approval_Date_Status"] == "INVALID"
+).sum()
+
 st.caption(
-    "Annual trend counts are product records with exact parsed approval "
-    "dates. Records labelled 'Approved Prior to 1982' are excluded. "
-    "2026 represents a partial year."
+    "Annual trend counts include only exact parsed approval dates. "
+    f"{pre_1982_records:,} filtered records carry a pre-1982 historical label; "
+    f"{invalid_approval_dates:,} have an unparseable date. "
+    "Neither group is assigned an invented approval year. 2026 represents "
+    "a partial year."
 )
 
 # --------------------------------------------------

@@ -342,6 +342,7 @@ The repository includes a prepared SQLite database for dashboard use. Reproducin
 - Sponsor names may contain spelling or naming variations.
 - The latest approval year may represent an incomplete reporting period.
 - Records labelled "Approved Prior to Jan 1, 1982" are excluded from exact approval-year trend analysis.
+- Approval dates are classified as exact dates, pre-1982 historical labels, missing values, or invalid values; only exact dates contribute to annual trends.
 - ReferenceDrug code meanings have not been independently validated and are not interpreted as original-versus-generic classifications.
 
 ## 13. Project Status
