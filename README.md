@@ -289,6 +289,28 @@ py src/run_etl.py
 
 The pipeline writes transformed CSV files under `data/processed/`.
 
+### Build or refresh the SQLite database
+
+After the ETL step has produced `data/processed/pharmaceutical_product_master.csv`,
+build the dashboard database with:
+
+```bash
+py src/build_database.py
+```
+
+The command writes `database/pharmaceutical_intelligence.db` by default. It
+checks the dashboard's required columns, complete and unique FDA product keys,
+and Orange Book match-status values before creating the database. The build is
+verified with a row-count check and SQLite integrity check before it replaces
+the existing database. Source filename, SHA-256 digest, row count, schema
+version, and build timestamp are retained in `pipeline_metadata`.
+
+Custom paths can be supplied explicitly:
+
+```bash
+py src/build_database.py --source path/to/product_master.csv --database path/to/output.sqlite
+```
+
 ### Run the dashboard
 
 From the project root:
