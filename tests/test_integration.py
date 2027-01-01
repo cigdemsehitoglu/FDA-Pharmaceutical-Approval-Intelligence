@@ -74,7 +74,7 @@ def test_incomplete_identifiers_never_match_blank_or_incomplete_lookup_keys():
     assert final.loc[2, "OrangeBook_match"] == "left_only"
     assert final.loc[3, "OrangeBook_match"] == "left_only"
     assert final.loc[4, "OrangeBook_match"] == "left_only"
-    assert final.loc[3, "SponsorName"] == ""
+    assert pd.isna(final.loc[3, "SponsorName"])
     assert metrics["incomplete_fda_orange_book_keys"] == 3
     assert metrics["orange_book_rows_excluded_for_incomplete_keys"] == 1
 
@@ -87,7 +87,7 @@ def test_application_lookup_blank_key_does_not_match_blank_fda_key():
     )
 
     assert application_master.loc[3, "_merge"] == "left_only"
-    assert application_master.loc[3, "SponsorName"] == ""
+    assert pd.isna(application_master.loc[3, "SponsorName"])
 
 
 def test_integration_preserves_fda_product_order():
